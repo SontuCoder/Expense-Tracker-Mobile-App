@@ -23,6 +23,7 @@ async function initDB() {
             folder VARCHAR(255) NOT NULL,
             amount NUMERIC(10,2) NOT NULL,
             category VARCHAR(255) NOT NULL,
+            uploaded BOOL DEFAULT TRUE,
             created_at DATE NOT NULL DEFAULT CURRENT_DATE
         );`;
         console.log("DB connection successfully. ✅")
