@@ -1,12 +1,16 @@
 import SafeScreen from '../components/SafeScreen.jsx';
-import { Stack } from 'expo-router'
+import { ClerkProvider } from '@clerk/clerk-expo'
+import { Slot } from 'expo-router'
+import { tokenCache } from '@clerk/clerk-expo/token-cache'
 
 
 const _layout = () => {
     return (
-        <SafeScreen>
-            <Stack screenOptions={{ headerShown: false }} />
-        </SafeScreen>
+        <ClerkProvider tokenCache={tokenCache}>
+            <SafeScreen>
+                <Slot />
+            </SafeScreen>
+        </ClerkProvider>
     )
 }
 

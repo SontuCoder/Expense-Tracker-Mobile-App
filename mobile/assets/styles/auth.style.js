@@ -29,10 +29,8 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: COLORS.border,
         fontSize: 16,
+        fontWeight: 700,
         color: COLORS.text,
-    },
-    errorInput: {
-        borderColor: COLORS.expense,
     },
     button: {
         backgroundColor: COLORS.primary,
@@ -107,5 +105,8 @@ export const styles = StyleSheet.create({
         marginLeft: 8,
         flex: 1,
         fontSize: 14,
+    },
+    errorInput: {
+        borderColor: COLORS.expense,
     },
 });

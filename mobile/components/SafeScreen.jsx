@@ -7,7 +7,6 @@ const SafeScreen = ({children})=>{
     
     return (
         <View style={{paddingTop: insets.top, flex:1, backgroundColor: COLORS.background}}>
-            <Text>Safe Screen</Text>
             {children}
         </View>
     )
