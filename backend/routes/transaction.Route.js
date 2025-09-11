@@ -6,12 +6,12 @@ router.get("/", (req, res) => res.send("My App"))
 
 router.post("/api/transactions/add", async (req, res) => {
     try {
-        const { user_id, folder, amount, title, category } = req.body;
-        if (!user_id || !folder || !title || amount === undefined || !category) return res.status(400).json({ message: "All fields are requied." });
+        const { user_id, folder, amount, title } = req.body;
+        if (!user_id || !folder || !title || amount === undefined ) return res.status(400).json({ message: "All fields are requied." });
 
         const transaction = await sql`
-            INSERT INTO transactions (user_id, folder, title,  amount, category)
-            VALUES (${user_id}, ${folder}, ${title}, ${amount}, ${category})
+            INSERT INTO transactions (user_id, folder, title,  amount)
+            VALUES (${user_id}, ${folder}, ${title}, ${amount})
             RETURNING *`
         res.status(201).json({ message: "Transaction added successfully.", transaction })
 
@@ -22,21 +22,21 @@ router.post("/api/transactions/add", async (req, res) => {
     }
 })
 
-router.get("/api/transactions/get/:user_id", async (req, res) => {
-    try {
-        const { user_id } = req.params;
-        if (!user_id) return res.status(400).json({ message: "User ID is requied." });
+// router.get("/api/transactions/get/:user_id", async (req, res) => {
+//     try {
+//         const { user_id } = req.params;
+//         if (!user_id) return res.status(400).json({ message: "User ID is requied." });
 
-        const transactions = await sql`
-        SELECT * FROM transactions WHERE user_id = ${user_id} ORDER BY created_at DESC`;
+//         const transactions = await sql`
+//         SELECT * FROM transactions WHERE user_id = ${user_id} ORDER BY created_at DESC`;
 
-        res.status(201).json({ message: "Transactions fetched successfully.", transactions })
-    } catch (error) {
-        console.log("Error getting in this transactions.");
-        console.log(error);
-        res.status(500).json({ message: "Internal server error." })
-    }
-})
+//         res.status(201).json({ message: "Transactions fetched successfully.", transactions.slice() })
+//     } catch (error) {
+//         console.log("Error getting in this transactions.");
+//         console.log(error);
+//         res.status(500).json({ message: "Internal server error." })
+//     }
+// })
 
 router.delete("/api/transactions/delete/:trans_id", async (req, res) => {
     try {
@@ -99,7 +99,6 @@ router.get("/api/dashboard/:user_id", async (req, res) => {
         if(allTransactions.length > 5){
             lastFive = allTransactions.slice(0, 5);
         }
-
         res.status(200).json({
             message:"Dashboard data get successfully.",
             totalIncome,

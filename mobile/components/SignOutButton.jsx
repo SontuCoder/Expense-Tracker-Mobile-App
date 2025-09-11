@@ -1,19 +1,23 @@
 import { useClerk } from '@clerk/clerk-expo'
 import * as Linking from 'expo-linking'
-import { Text, TouchableOpacity } from 'react-native'
+import { Alert, Text, TouchableOpacity } from 'react-native';
+import { styles } from '../assets/styles/home.style.js';
+import { Ionicons } from '@expo/vector-icons';
+import { COLORS } from '../constants/colors.js';
 
 export const SignOutButton = () => {
     const { signOut } = useClerk()
     const handleSignOut = async () => {
-        try {
-            await signOut()
-        } catch (err) {
-            console.error(JSON.stringify(err, null, 2))
-        }
+        Alert.alert("Logout","Are you sure to logout?",[
+            { text:"Cancel", style: "cancel"},
+            {
+                text: 'Logout', style:"destructive", onPress:signOut
+            }
+        ])
     }
     return (
-        <TouchableOpacity onPress={handleSignOut}>
-            <Text>Sign out</Text>
+        <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
+            <Ionicons name="log-out-outline" color={COLORS.text} size={22} />
         </TouchableOpacity>
     )
 }

@@ -61,7 +61,7 @@ export default function Page() {
                     </View>
                 ) : null}
 
-                <Text style={styles.title}>Sign in</Text>
+                <Text style={styles.title}>Welcome Back</Text>
                 <TextInput
                     autoCapitalize="none"
                     value={emailAddress}
