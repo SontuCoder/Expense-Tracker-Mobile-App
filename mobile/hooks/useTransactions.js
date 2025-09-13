@@ -13,12 +13,15 @@ export const useTransactions = (userId) => {
         lastFive: [],
     });
 
+    const [folder, setFolders] = useState({});
+    const [dream, setDream] = useState({});
+
     const [loading, setLoading] = useState(false);
 
+    // Transaction level
     const fetchSummery = useCallback(async () => {
         if (!userId) return; // ⬅️ don't fetch without userId
 
-        setLoading(true);
         try {
             const response = await fetch(`${API_URL}/dashboard/${userId}`);
             const data = await response.json();
@@ -27,11 +30,8 @@ export const useTransactions = (userId) => {
             }
             setSummery(data);
         } catch (error) {
-            console.log("Error to fetch data.", error);
-            Alert.alert("Error", error.message || "Something went wrong");
-        } finally {
-            setLoading(false);
-        }
+            throw new Error("Failed to fetch transaction data.");
+        } 
     }, [userId]);
 
     const deleteTransaction = async (id) => {
@@ -40,15 +40,65 @@ export const useTransactions = (userId) => {
                 method: "DELETE",
             });
             const data = await response.json();
-            if (response.status !== 200) {
+            if (response.status !== 201) {
                 throw new Error("Failed to delete transaction data.");
             }
-            fetchSummery();
+            await loadData();
         } catch (error) {
-            console.log("Error to delete transaction.", error);
-            Alert.alert("Error", error.message || "Something went wrong");
+            Alert.alert("Error", "Failed to delete transaction data.");
         }
     };
 
-    return { summery, loading, fetchSummery, deleteTransaction };
+
+    // Folder level
+
+    const folderSubfolder = useCallback(async () => {
+        if (!userId) return; 
+        try {
+            const response = await fetch(`${API_URL}/folder/folderDetails/${userId}`);
+            const data = await response.json();
+            if (response.status !== 200) {
+                throw new Error("Failed to fetch folder data.");
+            }
+            setFolders(data);
+        } catch (error) {
+            throw new Error("Failed to fetch folder data.");
+        }
+    }, [userId]);
+
+    const folderDreams = useCallback(async () => {
+        if (!userId) return; 
+        try {
+            const response = await fetch(`${API_URL}/folder/dreams/${userId}`);
+            const data = await response.json();
+            if (response.status !== 200) {
+                throw new Error("Failed to fetch dreams data.");
+            }
+            setDream(data);
+        } catch (error) {
+            throw new Error("Failed to fetch dreams data.");
+        }
+    }, [userId]);
+
+
+    // Load Data 
+
+    const loadData = useCallback( async(req, res)=>{
+
+        if(!userId) return;
+        setLoading(true);
+        try {
+            await Promise.all([fetchSummery(), folderSubfolder(), folderDreams()]);
+        } catch (error) {
+            console.log("Error to loading data.", error);
+            Alert.alert("Error", error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    },[fetchSummery, folderSubfolder, folderDreams, userId])
+
+
+    return { summery, folder, dream, loading, loadData, deleteTransaction };
 };
+
+export const API = API_URL;

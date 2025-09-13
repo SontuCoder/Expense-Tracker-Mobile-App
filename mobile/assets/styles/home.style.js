@@ -91,7 +91,7 @@ export const styles = StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: 3,
-    elevation: 3,
+    elevation: 10,
   },
   balanceTitle: {
     fontSize: 16,
@@ -257,8 +257,42 @@ export const styles = StyleSheet.create({
   transactionsList: {
     flex: 1,
     marginHorizontal: 20,
+    marginBottom:40
   },
   transactionsListContent: {
     paddingBottom: 20,
+  },
+
+
+  // My Css
+
+  folderContainer: {
+    flex: 1,
+    justifyContent:"center",
+    alignItems:"center",
+    marginTop:20
+  },
+  FolderRow: {
+    justifyContent: "space-evenly", 
+    marginBottom:20,
+  },
+  FolderBox: {
+    width: 120,
+    height: 130,
+    backgroundColor: "#fff",
+    justifyContent: "space-evenly",
+    alignItems: "center",
+    marginRight:15,
+    marginLeft:15,
+    borderRadius: 20,
+    padding: 20,
+    shadowColor: COLORS.shadow,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 10,
   },
 });

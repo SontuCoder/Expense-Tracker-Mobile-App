@@ -16,24 +16,35 @@ export const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 20,
+    fontWeight: "800",
     color: COLORS.text,
   },
   backButton: {
     padding: 5,
   },
   saveButtonContainer: {
+    display:"flex",
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
+    backgroundColor:COLORS.primary,
+    width:100,
+    height:50,
+    padding:10,
+    justifyContent:"center",
+    borderRadius: 24,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    elevation: 3,
   },
   saveButtonDisabled: {
     opacity: 0.5,
   },
   saveButton: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: COLORS.white,
     fontWeight: "600",
   },
   card: {

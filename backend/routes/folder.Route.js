@@ -20,7 +20,6 @@ router.get("/api/folder/folderDetails/:user_id", async (req, res) => {
             });
             return acc;
         }, {});
-        console.log(response);
         res.status(200).json(response);
     } catch (error) {
         console.log("Error fetcheing in folder details.");
@@ -47,7 +46,6 @@ router.get("/api/folder/dreams/:user_id", async (req, res) => {
             });
             return acc;
         }, {});
-        console.log(response);
         res.status(200).json(response);
     } catch (error) {
         console.log("Error fetcheing in dream details.");

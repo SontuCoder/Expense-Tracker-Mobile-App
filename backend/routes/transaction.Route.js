@@ -6,18 +6,17 @@ router.get("/", (req, res) => res.send("My App"))
 
 router.post("/api/transactions/add", async (req, res) => {
     try {
-        const { user_id, folder, amount, title } = req.body;
-        if (!user_id || !folder || !title || amount === undefined ) return res.status(400).json({ message: "All fields are requied." });
+        const { user_id, folder, amount, title, category } = req.body;
+        if (!user_id || !folder || !title || amount === undefined || !category ) return res.status(400).json({ message: "All fields are requied." });
 
         const transaction = await sql`
-            INSERT INTO transactions (user_id, folder, title,  amount)
-            VALUES (${user_id}, ${folder}, ${title}, ${amount})
+            INSERT INTO transactions (user_id, folder, title, amount, category)
+            VALUES (${user_id}, ${folder}, ${title}, ${amount}, ${category})
             RETURNING *`
         res.status(201).json({ message: "Transaction added successfully.", transaction })
 
     } catch (error) {
         console.log("Error creating in this transactions.");
-        console.log(error);
         res.status(500).json({ message: "Internal server error." })
     }
 })
