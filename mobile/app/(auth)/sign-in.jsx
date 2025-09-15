@@ -4,10 +4,12 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { Image } from "expo-image";
 import { Link } from "expo-router";
-import { styles } from "../../assets/styles/auth.style.js"
-import { COLORS } from '../../constants/colors.js';
+// import { styles } from "../../assets/styles/auth.style.js"
+// import { COLORS } from '../../constants/colors.js';
 import { Ionicons } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { stylesAuth } from '../../assets/styles/auth.style';
+import { useAppTheme } from '../../context/useAppTheme';
 
 export default function Page() {
     const { signIn, setActive, isLoaded } = useSignIn()
@@ -16,6 +18,9 @@ export default function Page() {
     const [emailAddress, setEmailAddress] = React.useState('')
     const [password, setPassword] = React.useState('')
     const [error, setError] = React.useState("");
+
+    const {COLORS, toggleTheme} = useAppTheme();
+    const styles = stylesAuth(COLORS);
 
     // Handle the submission of the sign-in form
     const onSignInPress = async () => {

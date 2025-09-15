@@ -1,8 +1,8 @@
 // styles/create.styles.js
 import { StyleSheet } from "react-native";
-import { COLORS } from "../../constants/colors";
+// import { COLORS } from "../../constants/colors";
 
-export const styles = StyleSheet.create({
+export const stylesCreate =(COLORS)=> StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

@@ -62,7 +62,7 @@ router.get("/api/dashboard/:user_id", async (req, res) => {
         if (!user_id) return res.status(400).json({ message: "User ID is requied." });
 
         const allTransactions = await sql`
-        SELECT * FROM transactions WHERE user_id = ${user_id} ORDER BY created_at DESC`;
+        SELECT * FROM transactions WHERE user_id = ${user_id} ORDER BY id DESC`;
 
         // All incomes
         const incomes = allTransactions.filter(tx => tx.category === 'Income');

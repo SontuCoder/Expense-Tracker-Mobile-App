@@ -1,29 +1,53 @@
 import { router } from "expo-router";
-import { styles } from "../assets/styles/home.style.js";
+import { stylesHome } from "../assets/styles/home.style.js";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
+import { useAppTheme } from "../context/useAppTheme.js";
+import { Ionicons } from "@expo/vector-icons";
 
-const items = [
-    { id: "1", name: "Box 1" },
-    { id: "2", name: "Box 2" },
-    { id: "3", name: "Box 3" },
-    { id: "4", name: "Box 4" },
+const CATEGORIES = [
+    { id: "B1", name: "PNB (Saving)", icon: "wallet" },
+    { id: "B2", name: "SBI (Investment & EMIs)", icon: "trending-up" },
+    { id: "B3", name: "ICICI (Wants)", icon: "cart" },
+    { id: "B4", name: "HDFC (Income)", icon: "cash" },
 ];
 
-export default function FolderGrid() {
+export default function FolderList(folder) {
+    const {COLORS} = useAppTheme();
+    const styles = stylesHome(COLORS);
+
+    const renderItem = ({ item }) => {
+        
+        const bankKey = item.name.split(" ")[0];
+        const data = folder["folder"][bankKey] || {};
+
+        return (
+            <TouchableOpacity
+                style={styles.folderContainer}
+                onPress={()=>router.push(`/${bankKey}`)}
+            >
+                {/* Icon */}
+                <Ionicons name={item.icon} size={24} style={styles.balanceAmount} />
+                <View style={{marginLeft:20}}>
+                    <Text style={styles.folderCardName}>{item.name}</Text>
+                    <Text style={styles.folderCardBalance}>
+                        Balance: ₹{data.balance ?? 0}
+                    </Text>
+                </View>
+            </TouchableOpacity>
+        );
+    };
+
     return (
-        <View style={styles.folderContainer}>
-            <FlatList
-                data={items}
-                keyExtractor={(item) => item.id}
-                numColumns={2}
-                columnWrapperStyle={styles.FolderRow}
-                renderItem={({ item }) => (
-                    <TouchableOpacity style={styles.FolderBox} onPress={()=>router.push("/folder")}>
-                        <Text>{item.name}</Text>
-                    </TouchableOpacity>
-                )}
-            />
-        </View>
+        <FlatList
+            data={CATEGORIES}
+            keyExtractor={(item) => item.id}
+            renderItem={renderItem}
+            contentContainerStyle={{ padding: 16 }}
+            ListHeaderComponent = {<View style={{margin:10, paddingLeft:10}}>
+                <Text style={[styles.headerTitle, { 
+                    textDecorationLine: "underline", 
+                    textDecorationStyle: "dashed", }]}>Folders :</Text>
+            </View>}
+        />
     );
 }
-

@@ -6,28 +6,31 @@ import { SignOutButton } from '../../components/SignOutButton.jsx'
 import { useTransactions } from '../../hooks/useTransactions.js';
 import { useEffect, useState } from 'react';
 import PageLoader from '../../components/PageLoader.jsx';
-import { styles } from '../../assets/styles/home.style.js';
+import { stylesHome } from '../../assets/styles/home.style.js';
 import { Ionicons } from "@expo/vector-icons";
 import BalanceCart from '../../components/BalanceCart.jsx';
 import FolderGrid from '../../components/FolderBox.jsx';
 import { TransactionItem } from '../../components/TransactionItem.jsx';
 import NoTransaction from '../../components/NoTransaction.jsx';
-
+import { useAppTheme } from '../../context/useAppTheme.js';
 
 export default function Page() {
+
     const { user, isLoaded } = useUser(); // Clerk gives isLoaded
     const router = useRouter();
     const [refreshing, setRefreshing] = useState(false);
 
-
     // Don’t call the hook until we have a user
-    const { summery, folder, dream, loading, loadData, deleteTransaction } = useTransactions(user?.id);
+    const { summery, loading, loadData, deleteTransaction } = useTransactions(user?.id);
 
-    const onRefresh = async()=>{
+    const onRefresh = async () => {
         setRefreshing(true);
         await loadData();
         setRefreshing(false)
     }
+
+    const {COLORS, toggleTheme, isDark} = useAppTheme();
+    const styles = stylesHome(COLORS);
 
     useEffect(() => {
         if (user?.id) {
@@ -39,13 +42,13 @@ export default function Page() {
     // console.log(dream);
 
     const handleDelete = (id) => {
-        Alert.alert("Delete Transaction", "Are you sure to delete this transaction?",[
-            {text:"Cancle", style:"cancel"},
-            {text:"Delete", style:"destructive", onPress:()=>deleteTransaction(id)}
+        Alert.alert("Delete Transaction", "Are you sure to delete this transaction?", [
+            { text: "Cancle", style: "cancel" },
+            { text: "Delete", style: "destructive", onPress: () => deleteTransaction(id) }
         ]);
     }
-    
-    if ((!isLoaded || loading) && !refreshing ) return <PageLoader />;
+
+    if ((!isLoaded || loading) && !refreshing) return <PageLoader />;
 
     return (
         <View style={styles.container}>
@@ -54,17 +57,22 @@ export default function Page() {
                     <View style={styles.headerLeft}>
                         <Image source={require("../../assets/images/(Purple) - Money dollar coins.png")}
                             style={styles.headerLogo}
-                            resizeMode='contain' />
+                            contentFit='contain' />
                         <View style={styles.welcomeContainer}>
-                            <Text style={styles.welcomeText}>Welcome,</Text>
-                            <Text style={styles.usernameText}>{user?.emailAddresses[0]?.emailAddress.split("@")[0]}</Text>
-                        </View>
-                    </View>
-                    <View style={styles.headerRight}>
-                        <TouchableOpacity style={styles.addButton} onPress={() => router.push("/create")}>
+                            <TouchableOpacity style={styles.addButton} onPress={() => router.push("/create")}>
                             <Ionicons name="add" size={20} color="#fff" />
                             <Text style={styles.addButtonText}>Add</Text>
                         </TouchableOpacity>
+                        </View>
+                    </View>
+                    <View style={styles.headerRight}>
+                        <TouchableOpacity onPress={toggleTheme} style={styles.themeMode}>
+                                <Ionicons
+                                    name={isDark ? "moon" : "sunny"}
+                                    size={24}
+                                    color="#f9f9f9"
+                                />
+                            </TouchableOpacity>
                         <SignOutButton />
                     </View>
                 </View>
@@ -84,9 +92,9 @@ export default function Page() {
                     <TransactionItem item={item} onDelete={handleDelete} />
                 )}
                 ListEmptyComponent={<NoTransaction />}
-                ListHeaderComponent={<FolderGrid />}
+                ListHeaderComponent={<FolderGrid folder={summery?.folderWiseBalance} />}
                 showsVerticalScrollIndicator={false}
-                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/> }
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             />
         </View>
     )

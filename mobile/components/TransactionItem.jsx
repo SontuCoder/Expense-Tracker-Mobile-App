@@ -1,8 +1,9 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { styles } from "../assets/styles/home.style.js";
-import { COLORS } from "../constants/colors.js";
+import { stylesHome } from "../assets/styles/home.style.js";
+// import { COLORS } from "../constants/colors.js";
 import { formatDate } from "../libs/utils.js";
+import { useAppTheme } from "../context/useAppTheme.js";
 
 
 const CATEGORY_ICON = {
@@ -11,6 +12,8 @@ const CATEGORY_ICON = {
 }
 
 export const TransactionItem = ({ item, onDelete })=>{
+    const {COLORS, toggleTheme} = useAppTheme();
+        const styles = stylesHome(COLORS);
     const isIcome = ( item?.category === "Income" );
     const iconName = CATEGORY_ICON[item?.category]
     

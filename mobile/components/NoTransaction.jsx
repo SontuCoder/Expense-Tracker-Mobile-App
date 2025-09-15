@@ -1,11 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
 import { View, Text, TouchableOpacity } from "react-native";
-import { styles } from "../assets/styles/home.style.js";
+import { stylesHome } from "../assets/styles/home.style.js";
 import { COLORS } from "../constants/colors.js";
 import { useRouter } from "expo-router";
+import { useAppTheme } from "../context/useAppTheme.js";
 
 const NoTransaction = () => {
     const router = useRouter();
+    const {COLORS, toggleTheme} = useAppTheme();
+        const styles = stylesHome(COLORS);
 
     return (
         <View style={styles.emptyState}>

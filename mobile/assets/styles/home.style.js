@@ -1,8 +1,8 @@
 // styles/home.styles.js
 import { StyleSheet } from "react-native";
-import { COLORS } from "../../constants/colors";
 
-export const styles = StyleSheet.create({
+export const stylesHome = (COLORS) => StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -27,6 +27,7 @@ export const styles = StyleSheet.create({
   headerLogo: {
     width: 75,
     height: 75,
+    marginRight:15
   },
   welcomeContainer: {
     flex: 1,
@@ -45,6 +46,21 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
+    width:"35%",
+    justifyContent:"space-between"
+  },
+  themeMode:{
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius:30,
+    flexDirection: "row",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   headerTitle: {
     fontSize: 28,
@@ -52,6 +68,7 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
   },
   addButton: {
+    width:100,
     backgroundColor: COLORS.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
@@ -267,25 +284,12 @@ export const styles = StyleSheet.create({
   // My Css
 
   folderContainer: {
-    flex: 1,
-    justifyContent:"center",
-    alignItems:"center",
-    marginTop:20
-  },
-  FolderRow: {
-    justifyContent: "space-evenly", 
-    marginBottom:20,
-  },
-  FolderBox: {
-    width: 120,
-    height: 130,
-    backgroundColor: "#fff",
-    justifyContent: "space-evenly",
+    flexDirection: "row",
     alignItems: "center",
-    marginRight:15,
-    marginLeft:15,
-    borderRadius: 20,
-    padding: 20,
+    marginBottom: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderRadius: 12,
     shadowColor: COLORS.shadow,
     shadowOffset: {
       width: 0,
@@ -294,5 +298,20 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 10,
+    backgroundColor: COLORS.card2,
+    borderColor:"#00000000"
   },
+folderCardName: {
+  marginTop: 8,
+  fontSize: 14,
+  fontWeight: "600",
+  color: COLORS.text,
+},
+folderCardBalance: {
+  marginTop: 4,
+  fontSize: 16,
+  fontWeight: "bold",
+  color: COLORS.textLight,
+},
+
 });

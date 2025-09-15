@@ -3,10 +3,11 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSignUp } from '@clerk/clerk-expo';
 import { Image } from "expo-image";
 import { useRouter } from 'expo-router';
-import {styles} from "../../assets/styles/auth.style.js" 
+import {styles, stylesAuth} from "../../assets/styles/auth.style.js" 
 import { COLORS } from '../../constants/colors.js';
 import { Ionicons } from "@expo/vector-icons";
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useAppTheme } from '../../context/useAppTheme.js';
 
 export default function SignUpScreen() {
     const { isLoaded, signUp, setActive } = useSignUp()
@@ -17,6 +18,9 @@ export default function SignUpScreen() {
     const [pendingVerification, setPendingVerification] = React.useState(false)
     const [code, setCode] = React.useState('');
     const [error, setError] = React.useState("");
+
+    const {COLORS, toggleTheme} = useAppTheme();
+    const styles = stylesAuth(COLORS);
 
 
     // Handle submission of sign-up form

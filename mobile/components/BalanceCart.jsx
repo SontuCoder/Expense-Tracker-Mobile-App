@@ -1,8 +1,13 @@
 import { View, Text } from 'react-native';
-import { styles } from '../assets/styles/home.style';
-import { COLORS } from '../constants/colors';
+import { useAppTheme } from '../context/useAppTheme';
+import { stylesHome } from '../assets/styles/home.style.js';
+// import { styles } from '../assets/styles/home.style';
+// import { COLORS } from '../constants/colors';
 
 function BalanceCart({ summery }) {
+    const {COLORS} = useAppTheme();
+    const styles = stylesHome(COLORS);
+    
     return (
         <View style={styles.balanceCard}>
             <Text style={styles.balanceTitle}>Total Balance</Text>
