@@ -38,8 +38,6 @@ export default function Page() {
         }
     }, [user?.id, loadData]);
     // console.log(summery);
-    // console.log(folder);
-    // console.log(dream);
 
     const handleDelete = (id) => {
         Alert.alert("Delete Transaction", "Are you sure to delete this transaction?", [

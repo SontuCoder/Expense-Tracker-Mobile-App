@@ -35,12 +35,13 @@ router.get("/api/folder/dreams/:user_id", async (req, res) => {
             return res.status(400).json({ message: "User ID is requied." });
 
         const folderDreams =
-            await sql`SELECT  folder, dream, amount FROM folderDreams WHERE user_id = ${user_id};`;
+            await sql`SELECT * FROM folderDreams WHERE user_id = ${user_id};`;
         const response = folderDreams.reduce((acc, row) => {
             if (!acc[row.folder]) {
                 acc[row.folder] = [];
             }
             acc[row.folder].push({
+                id: row.id,
                 dream: row.dream,
                 amount: row.amount,
             });

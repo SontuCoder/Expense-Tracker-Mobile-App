@@ -15,9 +15,8 @@ export const stylesHome = (COLORS) => StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 20,
     paddingHorizontal: 0,
-    paddingVertical: 12
+    paddingVertical: 12,
   },
   headerLeft: {
     flex: 1,
@@ -100,7 +99,7 @@ export const stylesHome = (COLORS) => StyleSheet.create({
     backgroundColor: COLORS.card,
     borderRadius: 20,
     padding: 20,
-    marginBottom: 20,
+    marginBottom: 10,
     shadowColor: COLORS.shadow,
     shadowOffset: {
       width: 0,

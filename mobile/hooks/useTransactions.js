@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
-const API_URL = "http://10.253.225.162:5001/api";
+const API_URL = "http://10.119.237.162:5001/api";
 // const API_URL = "http://localhost:5001/api";
 
 export const useTransactions = (userId) => {
@@ -49,7 +49,6 @@ export const useTransactions = (userId) => {
         }
     };
 
-
     // Folder level
 
     const folderSubfolder = useCallback(async () => {
@@ -80,6 +79,20 @@ export const useTransactions = (userId) => {
         }
     }, [userId]);
 
+    const deleteDream = async(id)=>{
+    try {
+        const response = await fetch(`${API_URL}/folder/deletedream/${id}`, {
+            method: "DELETE",
+        });
+        const data = await response.json();
+        if (response.status !== 201) {
+            throw new Error("Failed to delete transaction data.");
+        }
+        await loadData();
+    } catch (error) {
+        Alert.alert("Error", "Failed to delete transaction data.");
+    }
+}
 
     // Load Data 
 
@@ -97,8 +110,7 @@ export const useTransactions = (userId) => {
         }
     },[fetchSummery, folderSubfolder, folderDreams, userId])
 
-
-    return { summery, folder, dream, loading, loadData, deleteTransaction };
+    return { summery, folder, dream, loading, loadData, deleteTransaction, deleteDream };
 };
 
 export const API = API_URL;
