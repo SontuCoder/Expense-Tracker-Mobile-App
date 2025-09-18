@@ -2,11 +2,22 @@ import { View, Text, Alert, ActivityIndicator, TouchableOpacity, TextInput } fro
 import { useRouter } from 'expo-router';
 import { useUser } from '@clerk/clerk-expo';
 import { useState } from 'react';
-import { styles } from '../../assets/styles/create.style.js';
-import { COLORS } from '../../constants/colors.js';
+import { stylesCreate } from '../../assets/styles/create.style.js';
 import { API } from '../../hooks/useTransactions.js';
 import { Ionicons } from '@expo/vector-icons';
+import { useAppTheme } from '../../context/useAppTheme.js';
 
+
+const CreateScreen = () => {
+    const router = useRouter();
+    const { user } = useUser();
+    const {COLORS} = useAppTheme();
+    const styles = stylesCreate(COLORS);
+
+    const [folder, setFolder] = useState("")
+    const [amount, setAmount] = useState(0)
+    const [title, setTitle] = useState("")
+    const [isLoding, setIsLoading] = useState(false)
 
 const CATEGORIES = [
     { id: "B1", name: "PNB (Saving)", icon: "wallet" },
@@ -14,17 +25,6 @@ const CATEGORIES = [
     { id: "B3", name: "ICICI (Wants)", icon: "cart" },
     { id: "B4", name: "HDFC (Income)", icon: "cash" },
 ];
-
-
-const CreateScreen = () => {
-    const router = useRouter();
-    const { user } = useUser();
-
-    const [folder, setFolder] = useState("")
-    const [amount, setAmount] = useState(0)
-    const [title, setTitle] = useState("")
-    const [isLoding, setIsLoading] = useState(false)
-
 
     const handleCreate = async () => {
         if (!title.trim()) return Alert.alert("Error", "Please enter a dream title");

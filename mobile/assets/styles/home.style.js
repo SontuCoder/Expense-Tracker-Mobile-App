@@ -172,7 +172,7 @@ export const stylesHome = (COLORS) => StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: COLORS.card2,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 12,

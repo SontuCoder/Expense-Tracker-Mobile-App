@@ -43,6 +43,11 @@ export default function FolderList(folder) {
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
             contentContainerStyle={{ padding: 16 }}
+            ListFooterComponent={<View style={{margin:10, paddingLeft:10}}>
+                <Text style={[styles.headerTitle, { 
+                    textDecorationLine: "underline", 
+                    textDecorationStyle: "dashed", }]}>Transactions :</Text>
+            </View>}
             ListHeaderComponent = {<View style={{margin:10, paddingLeft:10}}>
                 <Text style={[styles.headerTitle, { 
                     textDecorationLine: "underline", 

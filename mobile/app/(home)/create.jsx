@@ -20,7 +20,7 @@ const CATEGORIES = [
 const CreateScreen = () => {
     const router = useRouter();
     const { user } = useUser();
-    const {COLORS, toggleTheme} = useAppTheme();
+    const {COLORS} = useAppTheme();
     const styles = stylesCreate(COLORS);
 
     const [folder, setFolder] = useState("")

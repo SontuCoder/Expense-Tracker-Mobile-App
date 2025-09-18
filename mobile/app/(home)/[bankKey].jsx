@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, RefreshControl, FlatList } from "react-native";
+import { View, Text, TouchableOpacity, RefreshControl, FlatList, Alert } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { stylesFolder } from "../../assets/styles/folder.style.js";
 import { useAppTheme } from "../../context/useAppTheme.js";
@@ -7,12 +7,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useTransactions } from "../../hooks/useTransactions.js";
 import { useUser } from "@clerk/clerk-expo";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PageLoader from "../../components/PageLoader.jsx";
 import { Image } from "expo-image";
 import BalanceCart from "../../components/BalanceCart.jsx";
-import { TransactionItem } from "../../components/TransactionItem.jsx";
 import NoTransaction from "../../components/NoTransaction.jsx";
+import { DreamItem } from "../../components/Dream.jsx";
+import SubfolderBox from "../../components/SubfolderBox.jsx"
 
 
 export default function FolderPage() {
@@ -58,6 +59,8 @@ export default function FolderPage() {
   
   const result = CATEGORIES.find(item => item.name.includes(bankKey));
   if (!isLoaded || loading) return <PageLoader />;
+
+  const totalDreamAmout = dream[bankKey]?.reduce((sum, item) => sum + parseFloat(item.amount), 0);
   
   return (
     <View style={styleHome.container}>
@@ -74,7 +77,7 @@ export default function FolderPage() {
                         <Text style={styleHome.sectionTitle}>{result.name.split("(")[1].split(")")[0]}</Text>
                         </View>
                     </View>
-                            <TouchableOpacity style={styleHome.addButton} onPress={() => router.push("/create")}>
+                            <TouchableOpacity style={styleHome.addButton} onPress={() => router.push("/createdream")}>
                             <Ionicons name="add" size={20} color="#fff" />
                             <Text style={styleHome.addButtonText}>Add</Text>
                         </TouchableOpacity>
@@ -86,15 +89,28 @@ export default function FolderPage() {
                 }} />
             </View>
             <FlatList
-                style={styles.transactionsList}
-                contentContainerStyle={styles.transactionsListContent}
-                data={summery?.lastFive}
+                style={styleHome.transactionsList}
+                contentContainerStyle={styleHome.transactionsListContent}
+                data={dream[bankKey]}
                 keyExtractor={(item, index) => index.toString()}
                 renderItem={({ item }) => (
-                    <TransactionItem item={item} onDelete={handleDelete} />
+                    <DreamItem item={item} onDelete={handleDelete} />
                 )}
                 ListEmptyComponent={<NoTransaction />}
                 showsVerticalScrollIndicator={false}
+                ListHeaderComponent={<SubfolderBox folders={folder[bankKey]} totalAmount = {isNaN(summery.folderWiseBalance?.[bankKey]?.balance) ? 0 : summery.folderWiseBalance?.[bankKey]?.balance}/>}
+                ListFooterComponent={
+                  <View style={styleHome.transactionContent}>
+                    <View style={styleHome.transactionLeft}>
+                    <Text style={styleHome.transactionTitle}>Total :</Text>
+                </View>
+                <View style={styleHome.transactionRight}>
+                    <Text
+                        style={[styleHome.transactionAmount, {color: COLORS.income }]}>
+                            {Math.abs(parseFloat(totalDreamAmout)).toFixed(2)}
+                        </Text>
+                </View>
+                  </View>}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             />
     </View>
