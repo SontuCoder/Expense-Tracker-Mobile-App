@@ -4,16 +4,27 @@ import { useAppTheme } from "../context/useAppTheme.js";
 import { Ionicons } from "@expo/vector-icons";
 
 const CATEGORIES = [
-    { id: "B1", name: "PNB (Saving)", icon: "wallet" },
-    { id: "B2", name: "SBI (Investment & EMIs)", icon: "trending-up" },
-    { id: "B3", name: "ICICI (Wants)", icon: "cart" },
-    { id: "B4", name: "HDFC (Income)", icon: "cash" },
+    { id: "C1", name: "Cloth", icon: "shirt-outline" },
+    { id: "C2", name: "Home Utilities", icon: "home-outline" },
+    { id: "C3", name: "Tours", icon: "airplane-outline" },
+    { id: "C4", name: "Future Wants", icon: "flag-outline" },
+    { id: "C5", name: "Emergency Fund", icon: "alert-circle-outline" },
+    { id: "C6", name: "EMI", icon: "card-outline" },
+    { id: "C7", name: "Mutual Fund", icon: "stats-chart-outline" },
+    { id: "C8", name: "Insurance", icon: "shield-checkmark-outline" },
+    { id: "C9", name: "Food", icon: "restaurant-outline" },
+    { id: "C10", name: "House Maintenance", icon: "construct-outline" },
 ];
 
 export default function FolderList({folders, totalAmount}) {
     const {COLORS} = useAppTheme();
     const styles = stylesHome(COLORS);
     // console.log(folders)
+
+    const getIconByName = (categoryName) => {
+        const category = CATEGORIES.find((item) => item?.name.toLowerCase().trim() === categoryName.toLowerCase());
+        return category ? category?.icon : "ellipsis-horizontal-outline";
+    };
     
     const renderItem = ({ item }) => {
         const data = folders;
@@ -23,7 +34,7 @@ export default function FolderList({folders, totalAmount}) {
                 style={styles.folderContainer}
             >
                 {/* Icon */}
-                <Ionicons name="car" size={24} style={styles.balanceAmount} />
+                <Ionicons name={getIconByName(item?.subfol)} size={24} style={styles.balanceAmount} />
                 <View style={{marginLeft:20}}>
                     <Text style={styles.folderCardName}>{item.subfol}</Text>
                     <Text style={[styles.folderCardBalance,{color: COLORS.income}]}>

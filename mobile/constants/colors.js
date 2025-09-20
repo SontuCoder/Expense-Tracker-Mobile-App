@@ -65,7 +65,8 @@ const lightTheme = {
   "card": "#FFFFFF",
   "shadow": "#00000026",   // soft shadow
   "statusbar": 'dark',
-  "card2":"#FAF7FC"
+  "card2":"#FAF7FC",
+  "dream":"#D81B60"
 }; 
 
 const darkTheme = {
@@ -80,7 +81,8 @@ const darkTheme = {
   "card": "#1E1E1E",       // dark card
   "shadow": "#ffffff30",    // stronger shadow on dark
   "statusbar":"light",
-  "card2": "#2A2230"
+  "card2": "#2A2230",
+  "dream": "#FFDF00"
 }
 
 export const THEMES = {

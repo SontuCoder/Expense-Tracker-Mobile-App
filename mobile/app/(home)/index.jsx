@@ -87,10 +87,10 @@ export default function Page() {
                 data={summery?.lastFive}
                 keyExtractor={(item, index) => index.toString()}
                 renderItem={({ item }) => (
-                    <TransactionItem item={item} onDelete={handleDelete} />
+                    <TransactionItem key={item?.id} item={item} onDelete={handleDelete} />
                 )}
                 ListEmptyComponent={<NoTransaction />}
-                ListHeaderComponent={<FolderGrid folder={summery?.folderWiseBalance} />}
+                ListHeaderComponent={<FolderGrid keyExtractor={summery?.folderWiseBalance?.id} folder={summery?.folderWiseBalance} />}
                 showsVerticalScrollIndicator={false}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             />

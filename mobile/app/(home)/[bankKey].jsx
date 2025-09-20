@@ -1,6 +1,5 @@
 import { View, Text, TouchableOpacity, RefreshControl, FlatList, Alert } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { stylesFolder } from "../../assets/styles/folder.style.js";
 import { useAppTheme } from "../../context/useAppTheme.js";
 import { stylesHome } from "../../assets/styles/home.style.js";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,7 +8,6 @@ import { useTransactions } from "../../hooks/useTransactions.js";
 import { useUser } from "@clerk/clerk-expo";
 import { useEffect, useState } from "react";
 import PageLoader from "../../components/PageLoader.jsx";
-import { Image } from "expo-image";
 import BalanceCart from "../../components/BalanceCart.jsx";
 import NoTransaction from "../../components/NoTransaction.jsx";
 import { DreamItem } from "../../components/Dream.jsx";
@@ -30,7 +28,6 @@ export default function FolderPage() {
   const { bankKey } = useLocalSearchParams();
     const [refreshing, setRefreshing] = useState(false);
   
-
   useEffect(() => {
     if (user?.id) {
       loadData();
@@ -54,7 +51,6 @@ export default function FolderPage() {
     }
   
   const { COLORS } = useAppTheme();
-  const styleFolder = stylesFolder(COLORS);
   const styleHome = stylesHome(COLORS);
   
   const result = CATEGORIES.find(item => item.name.includes(bankKey));
@@ -94,11 +90,11 @@ export default function FolderPage() {
                 data={dream[bankKey]}
                 keyExtractor={(item, index) => index.toString()}
                 renderItem={({ item }) => (
-                    <DreamItem item={item} onDelete={handleDelete} />
+                    <DreamItem key={item?.id} item={item} onDelete={handleDelete} />
                 )}
                 ListEmptyComponent={<NoTransaction />}
                 showsVerticalScrollIndicator={false}
-                ListHeaderComponent={<SubfolderBox folders={folder[bankKey]} totalAmount = {isNaN(summery.folderWiseBalance?.[bankKey]?.balance) ? 0 : summery.folderWiseBalance?.[bankKey]?.balance}/>}
+                ListHeaderComponent={<SubfolderBox key={folder[bankKey]?.id} folders={folder[bankKey]} totalAmount = {isNaN(summery.folderWiseBalance?.[bankKey]?.balance) ? 0 : summery.folderWiseBalance?.[bankKey]?.balance}/>}
                 ListFooterComponent={
                   <View style={styleHome.transactionContent}>
                     <View style={styleHome.transactionLeft}>
